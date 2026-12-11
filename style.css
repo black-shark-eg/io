@@ -40,9 +40,9 @@ p{margin:0}
 .brand:hover{color:var(--ink)}
 .brand-mark{width:52px;height:52px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(37,99,235,.25))}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-name{font-size:19px;font-weight:800;letter-spacing:.04em}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
 .brand-name span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-sub{font-size:12px;color:#8b93a7;letter-spacing:.06em;font-weight:600}
+.brand-sub{font-size:12px;color:#8b93a7;letter-spacing:.06em;font-weight:600;white-space:nowrap}
 .topbar-link{font-size:13px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px}
 .topbar-link:hover{border-color:#d5ddf5;color:var(--blue)}
 
@@ -238,4 +238,15 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
   .app-card:hover,.btn-dl:hover,.src-btn:hover{transform:none}
+}
+
+@media (max-width:560px){
+  .topbar-inner{gap:10px}
+  .brand{gap:8px}
+  .brand-mark{width:40px;height:40px}
+  .brand-name{font-size:15px;letter-spacing:.02em}
+  .brand-sub{font-size:10px;letter-spacing:.02em}
+  .topbar-actions{gap:6px;flex-wrap:nowrap}
+  .btn-top{font-size:11px;padding:6px 9px;gap:4px}
+  .btn-top svg{width:13px;height:13px}
 }

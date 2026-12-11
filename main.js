@@ -6,6 +6,20 @@
   var state = { q: '', cat: 'all' };
   var DATA = null;
 
+  var ICONS = {
+    android: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.2 10h11.6v6.6a2 2 0 0 1-2 2H8.2a2 2 0 0 1-2-2V10Z"/><circle cx="9.3" cy="7.4" r="1"/><circle cx="14.7" cy="7.4" r="1"/><path d="M7.6 6.6 6.4 4.7M16.4 6.6l1.2-1.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M4.4 11.4v4.4M19.6 11.4v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    download: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+  };
+
+  function svgIcon(name) {
+    var box = document.createElement('span');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.display = 'inline-flex';
+    box.innerHTML = ICONS[name] || '';
+    return box.firstChild;
+  }
+
   function safeUrl(u) {
     if (typeof u !== 'string') return '';
     u = u.trim();
@@ -31,11 +45,9 @@
 
   function iconNode(app, cls) {
     var url = safeUrl(app.icon);
-    if (url) {
-      return el('img', { class: cls, src: url, alt: '', loading: 'lazy', width: '54', height: '54' });
-    }
+    if (url) return el('img', { class: cls, src: url, alt: '', loading: 'lazy' });
     var letter = (app.name || '?').trim().charAt(0).toUpperCase();
-    return el('div', { class: cls, 'aria-hidden': 'true', text: letter });
+    return el('div', { class: cls + ' app-icon--letter', 'aria-hidden': 'true', text: letter });
   }
 
   function categoryName(id) {
@@ -51,6 +63,21 @@
     return String(b.updated || '').localeCompare(String(a.updated || ''));
   }
 
+  function sortedSources(app) {
+    return (app.sources || [])
+      .filter(function (s) { return s && s.name && safeUrl(s.url); })
+      .map(function (s, i) {
+        return { name: s.name, url: safeUrl(s.url), primary: s.primary === true, order: typeof s.order === 'number' ? s.order : i };
+      })
+      .sort(function (a, b) { return a.order - b.order; });
+  }
+
+  function primarySource(app) {
+    var list = sortedSources(app);
+    if (!list.length) return null;
+    return list.filter(function (s) { return s.primary; })[0] || list[0];
+  }
+
   function matches(app) {
     if (state.cat !== 'all' && app.category !== state.cat) return false;
     if (!state.q) return true;
@@ -59,24 +86,25 @@
     return hay.indexOf(state.q.toLowerCase()) !== -1;
   }
 
+  function detailHref(app) {
+    return 'app.html?id=' + encodeURIComponent(app.id);
+  }
+
   function card(app) {
-    var cat = categoryName(app.category);
-    var meta = el('div', { class: 'card-meta' }, [
-      cat ? el('span', { class: 'pill', text: cat }) : null,
-      app.version ? el('span', { text: 'v' + app.version }) : null,
-      app.size ? el('span', { text: app.size }) : null
+    var btn = el('a', { class: 'btn-dl', href: detailHref(app) }, [
+      el('span', { text: 'المزيد' }), svgIcon('arrow')
     ]);
-    return el('a', { class: 'card', href: 'app.html?id=' + encodeURIComponent(app.id) }, [
-      el('div', { class: 'card-top' }, [
-        iconNode(app, 'card-icon'),
-        el('div', { style: 'min-width:0' }, [
-          el('h3', { class: 'card-name', text: app.name }),
-          el('div', { class: 'card-dev', text: app.developer || 'PYRAMID APP' })
-        ])
+
+    return el('article', { class: 'app-card' }, [
+      el('a', { class: 'app-link', href: detailHref(app) }, [
+        iconNode(app, 'app-icon'),
+        el('h3', { class: 'app-name', text: app.name })
       ]),
-      el('p', { class: 'card-desc', text: app.description || 'لا يوجد وصف بعد.' }),
-      meta,
-      el('div', { class: 'card-cta' }, [el('span', { text: 'عرض التفاصيل' }), el('span', { text: '←' })])
+      el('p', { class: 'app-desc', text: app.description || 'لا يوجد وصف بعد.' }),
+      app.version
+        ? el('span', { class: 'ver-chip' }, [svgIcon('android'), el('span', { text: 'v' + app.version })])
+        : null,
+      btn
     ]);
   }
 
@@ -143,16 +171,16 @@
   }
 
   function renderStats() {
-    var apps = publishedApps().length;
-    var cats = (DATA.categories || []).filter(function (c) {
-      return publishedApps().some(function (a) { return a.category === c.id; });
-    }).length;
     var a = document.getElementById('stat-apps');
     var c = document.getElementById('stat-cats');
-    if (a) a.textContent = apps;
-    if (c) c.textContent = cats;
-    var y = document.getElementById('site-tagline');
-    if (y && DATA.site && DATA.site.description) y.textContent = DATA.site.description;
+    if (a) a.textContent = publishedApps().length;
+    if (c) {
+      c.textContent = (DATA.categories || []).filter(function (cat) {
+        return publishedApps().some(function (x) { return x.category === cat.id; });
+      }).length;
+    }
+    var t = document.getElementById('site-tagline');
+    if (t && DATA.site && DATA.site.description) t.textContent = DATA.site.description;
   }
 
   /* ---------- app detail ---------- */
@@ -172,12 +200,12 @@
     }
     document.title = app.name + ' — PYRAMID APP';
 
-    var head = el('div', { class: 'app-head' }, [
-      iconNode(app, 'app-icon'),
-      el('div', { style: 'min-width:0;flex:1' }, [
-        el('h1', { class: 'app-title', text: app.name }),
-        el('div', { class: 'app-dev', text: app.developer || 'PYRAMID APP' }),
-        el('div', { class: 'app-pills' }, [
+    var hero = el('div', { class: 'detail-hero' }, [
+      iconNode(app, 'detail-icon'),
+      el('div', { style: 'min-width:0' }, [
+        el('h1', { class: 'detail-name', text: app.name }),
+        el('div', { class: 'detail-dev', text: app.developer || 'PYRAMID APP' }),
+        el('div', { class: 'pills' }, [
           app.category ? el('span', { class: 'pill brand', text: categoryName(app.category) }) : null,
           app.version ? el('span', { class: 'pill', text: 'الإصدار ' + app.version }) : null,
           app.size ? el('span', { class: 'pill', text: app.size }) : null,
@@ -186,33 +214,31 @@
       ])
     ]);
 
-    var sources = (app.sources || []).filter(function (s) { return s && safeUrl(s.url) && s.name; })
-      .map(function (s, i) { return { name: s.name, url: safeUrl(s.url), primary: s.primary === true, order: typeof s.order === 'number' ? s.order : i }; })
-      .sort(function (a, b) { return a.order - b.order; });
-    var hasPrimary = sources.some(function (s) { return s.primary; });
-    if (!hasPrimary && sources.length) sources[0].primary = true;
-
-    var dlBox = el('div', { class: 'sources' });
-    if (sources.length) {
-      sources.forEach(function (s) {
-        dlBox.appendChild(el('a', {
-          class: 'dl' + (s.primary ? ' is-primary' : ''),
+    var list = sortedSources(app);
+    var hasPrimary = list.some(function (s) { return s.primary; });
+    var box = el('div', { class: 'sources' });
+    if (list.length) {
+      list.forEach(function (s, i) {
+        var isPrimary = s.primary || (!hasPrimary && i === 0);
+        box.appendChild(el('a', {
+          class: 'src-btn' + (isPrimary ? ' is-primary' : ''),
           href: s.url, target: '_blank', rel: 'noopener noreferrer'
         }, [
-          el('span', {}, [el('span', { text: 'تحميل' }), el('span', { class: 'src', text: ' — ' + s.name })]),
-          el('span', { class: 'arrow', text: '↓' })
+          el('span', {}, [
+            el('span', { text: 'تحميل' }),
+            el('span', { class: 'src-name', text: ' — ' + s.name })
+          ]),
+          svgIcon('download')
         ]));
       });
     } else {
-      dlBox.appendChild(el('div', { class: 'state' }, [
+      box.appendChild(el('div', { class: 'state' }, [
         el('b', { text: 'لا توجد روابط تحميل بعد' }),
         el('span', { text: 'روابط التحميل هتظهر هنا أول ما المالك يضيفها.' })
       ]));
     }
 
-    var panels = [
-      el('div', { class: 'panel' }, [el('h2', { text: 'روابط التحميل' }), dlBox])
-    ];
+    var panels = [el('div', { class: 'panel' }, [el('h2', { text: 'روابط التحميل' }), box])];
 
     if (app.description) {
       panels.push(el('div', { class: 'panel' }, [
@@ -232,13 +258,16 @@
       panels.push(el('div', { class: 'panel' }, [el('h2', { text: 'صور التطبيق' }), sg]));
     }
 
-    var kv = el('div', { class: 'kv' }, [
-      el('div', {}, [el('span', { text: 'الإصدار' }), el('b', { text: app.version || '—' })]),
-      el('div', {}, [el('span', { text: 'الحجم' }), el('b', { text: app.size || '—' })]),
-      el('div', {}, [el('span', { text: 'آخر تحديث' }), el('b', { text: app.updated || '—' })]),
-      el('div', {}, [el('span', { text: 'التصنيف' }), el('b', { text: categoryName(app.category) || '—' })])
-    ]);
-    panels.push(el('div', { class: 'panel' }, [el('h2', { text: 'معلومات' }), kv]));
+    panels.push(el('div', { class: 'panel' }, [
+      el('h2', { text: 'معلومات' }),
+      el('div', { class: 'kv' }, [
+        el('div', {}, [el('span', { text: 'الإصدار' }), el('b', { text: app.version || '—' })]),
+        el('div', {}, [el('span', { text: 'الحجم' }), el('b', { text: app.size || '—' })]),
+        el('div', {}, [el('span', { text: 'آخر تحديث' }), el('b', { text: app.updated || '—' })]),
+        el('div', {}, [el('span', { text: 'المطور' }), el('b', { text: app.developer || 'PYRAMID APP' })]),
+        el('div', {}, [el('span', { text: 'التصنيف' }), el('b', { text: categoryName(app.category) || '—' })])
+      ])
+    ]));
 
     var src = safeUrl(app.source_url);
     if (src) {
@@ -249,8 +278,8 @@
     }
 
     host.innerHTML = '';
-    host.appendChild(el('a', { class: 'back', href: 'index.html', text: '→ رجوع لكل التطبيقات' }));
-    host.appendChild(head);
+    host.appendChild(el('a', { class: 'back', href: 'index.html' }, [svgIcon('arrow'), el('span', { text: 'رجوع لكل التطبيقات' })]));
+    host.appendChild(hero);
     panels.forEach(function (p) { host.appendChild(p); });
   }
 
@@ -262,12 +291,22 @@
         DATA.apps = Array.isArray(DATA.apps) ? DATA.apps : [];
         DATA.categories = Array.isArray(DATA.categories) ? DATA.categories : [];
         if (document.getElementById('app-detail')) { renderDetail(); return; }
+
         var input = document.getElementById('search');
         if (input) {
           var q0 = new URLSearchParams(location.search).get('q');
           if (q0) { state.q = q0.trim(); input.value = state.q; }
           input.addEventListener('input', function () {
             state.q = input.value.trim();
+            renderGrid();
+          });
+        }
+        var form = document.querySelector('.searchbar');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            if (!document.getElementById('apps')) return;
+            e.preventDefault();
+            state.q = (input && input.value.trim()) || '';
             renderGrid();
           });
         }

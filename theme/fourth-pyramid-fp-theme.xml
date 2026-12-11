@@ -1,0 +1,705 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<meta content='#00ff41' name='theme-color'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<link href='https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;family=Orbitron:wght@500;700;900&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+/* ============================================================
+   FOURTH PYRAMID — FP theme
+   Dark terminal / neon green design, RTL Arabic, responsive
+   ============================================================ */
+:root{
+  --green:#00ff41;
+  --green-dim:#00cc33;
+  --green-soft:rgba(0,255,65,.55);
+  --green-faint:rgba(0,255,65,.08);
+  --bg:#000000;
+  --bg2:#080f08;
+  --bg3:#0a150a;
+  --panel:rgba(0,255,65,.04);
+  --border:rgba(0,255,65,.2);
+  --border-strong:rgba(0,255,65,.45);
+  --text:#c8ffc8;
+  --muted:rgba(200,255,200,.45);
+  --mono:'Orbitron','Courier New',monospace;
+  --body:'Tajawal','Segoe UI',Tahoma,sans-serif;
+  --glow:0 0 10px rgba(0,255,65,.45),0 0 24px rgba(0,255,65,.18);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--body);font-size:16px;line-height:1.85;
+  direction:rtl;text-align:right;
+}
+h1,h2,h3,h4,h5,h6,p,span,a,div,li,button,input,textarea{overflow-wrap:break-word;word-break:break-word;min-width:0}
+img,svg,canvas,video,iframe{max-width:100%}
+a{color:var(--green);text-decoration:none}
+a:hover{color:#7dffa4}
+::selection{background:rgba(0,255,65,.25);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#040804}
+::-webkit-scrollbar-thumb{background:rgba(0,255,65,.35);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(0,255,65,.6)}
+
+/* ---------- matrix rain + vignette ---------- */
+#fpMatrix{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;opacity:.07;pointer-events:none;
+}
+#fpVignette{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,rgba(0,255,65,.07),transparent 60%);
+}
+body.fp-ready #fpBoot{opacity:0;visibility:hidden}
+
+/* ---------- boot loader ---------- */
+#fpBoot{
+  position:fixed;inset:0;z-index:9999;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.fp-boot-logo{
+  font-family:var(--mono);font-size:3.2rem;font-weight:700;color:var(--green);
+  letter-spacing:.28em;text-shadow:var(--glow);animation:fpFlicker 2.4s infinite;
+}
+.fp-boot-sub{font-family:var(--mono);font-size:.65rem;letter-spacing:.45em;color:var(--muted)}
+.fp-boot-bar{width:min(280px,70vw);height:3px;background:rgba(0,255,65,.14);border-radius:99px;overflow:hidden}
+.fp-boot-bar span{display:block;height:100%;width:0;background:var(--green);box-shadow:var(--glow);transition:width .18s linear}
+.fp-boot-pct{font-family:var(--mono);font-size:.7rem;color:var(--green-soft);letter-spacing:.2em}
+@keyframes fpFlicker{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.55}52%{opacity:1}}
+
+/* ---------- shell ---------- */
+.fp-shell{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100vh}
+
+/* ---------- header ---------- */
+.fp-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.fp-topbar{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;justify-content:space-between;
+}
+.fp-logo{display:flex;align-items:center;gap:.7rem;flex:0 0 auto}
+.fp-logo-mark{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:1rem;color:#000;background:var(--green);
+  border-radius:10px;box-shadow:var(--glow);letter-spacing:.02em;
+}
+.fp-logo-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.fp-site-name{
+  font-family:var(--mono);font-size:.92rem;font-weight:700;color:var(--green);
+  letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.fp-site-sub{font-family:var(--mono);font-size:.52rem;letter-spacing:.28em;color:var(--muted);white-space:nowrap}
+.fp-nav{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap;justify-content:center;flex:1 1 auto}
+.fp-nav a{
+  font-size:.78rem;color:var(--green-soft);padding:.35rem .55rem;border-radius:7px;
+  border:1px solid transparent;white-space:nowrap;transition:.18s;
+}
+.fp-nav a:hover{color:var(--green);border-color:var(--border);background:var(--green-faint)}
+.fp-burger{
+  display:none;width:40px;height:40px;flex:0 0 40px;border-radius:10px;
+  border:1px solid var(--border-strong);background:transparent;color:var(--green);
+  font-size:1.15rem;cursor:pointer;line-height:1;
+}
+.fp-mobile{display:none}
+.fp-mobile.fp-open{display:block}
+.fp-mobile-panel{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.97);
+  padding:1.2rem;overflow-y:auto;
+}
+.fp-mobile-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+.fp-mobile-head span{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--green)}
+.fp-mobile-close{
+  width:38px;height:38px;border-radius:50%;background:transparent;
+  border:1px solid var(--border-strong);color:var(--green);font-size:1.1rem;cursor:pointer;
+}
+.fp-mobile-links{display:flex;flex-direction:column;gap:.55rem;padding-top:1rem}
+.fp-mobile-links a{
+  padding:.8rem 1rem;border:1px solid var(--border);border-radius:9px;
+  color:var(--green);font-size:.88rem;background:var(--panel);
+}
+
+/* ---------- hero ---------- */
+.fp-hero{
+  max-width:1180px;margin:0 auto;padding:2.6rem 1.1rem 1.4rem;text-align:center;
+}
+.fp-hero-tag{
+  display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.34em;
+  color:var(--green-soft);border:1px solid var(--border);border-radius:99px;
+  padding:.3rem .8rem;margin-bottom:1rem;background:var(--panel);
+}
+.fp-hero-title{
+  font-family:var(--mono);font-size:clamp(1.7rem,6vw,3.1rem);font-weight:700;
+  color:var(--green);letter-spacing:.08em;margin:0 0 .6rem;text-shadow:var(--glow);
+}
+.fp-hero-desc{color:var(--muted);font-size:.95rem;max-width:640px;margin:0 auto 1.6rem}
+.fp-search{
+  display:flex;gap:.55rem;max-width:620px;margin:0 auto;
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:.5rem;
+}
+.fp-search input{
+  flex:1 1 auto;background:transparent;border:0;outline:none;color:var(--text);
+  font-family:var(--body);font-size:.9rem;padding:.45rem .6rem;
+}
+.fp-search input::placeholder{color:rgba(200,255,200,.3)}
+.fp-search button{
+  flex:0 0 auto;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;
+  color:var(--green);background:transparent;border:1.5px solid var(--green);
+  border-radius:9px;padding:.5rem 1rem;cursor:pointer;transition:.18s;
+}
+.fp-search button:hover{background:rgba(0,255,65,.12);box-shadow:var(--glow)}
+.fp-chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1rem}
+.fp-chips a{
+  font-family:var(--mono);font-size:.62rem;color:var(--muted);
+  border:1px solid rgba(0,255,65,.15);border-radius:99px;padding:.28rem .7rem;transition:.18s;
+}
+.fp-chips a:hover{color:var(--green);border-color:var(--border-strong);background:var(--green-faint)}
+
+/* ---------- layout ---------- */
+.fp-main{max-width:1180px;margin:0 auto;padding:0 1.1rem 3rem;width:100%}
+.fp-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.6rem;align-items:start}
+.fp-content{min-width:0}
+.fp-side{min-width:0;display:flex;flex-direction:column;gap:1.1rem}
+@media (max-width:960px){
+  .fp-layout{grid-template-columns:minmax(0,1fr)}
+  .fp-side{order:2}
+}
+
+/* ---------- section heads ---------- */
+.fp-sechead{display:flex;align-items:center;gap:.8rem;margin:0 0 1.2rem}
+.fp-sechead h2{
+  font-family:var(--mono);font-size:.9rem;letter-spacing:.18em;color:var(--green);
+  margin:0;white-space:nowrap;
+}
+.fp-sechead i{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--border),transparent);display:block}
+.fp-listhead{
+  font-family:var(--mono);font-size:.78rem;color:var(--muted);
+  border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem;
+  margin-bottom:1.1rem;background:var(--panel);
+}
+.fp-listhead b{color:var(--green)}
+
+/* ---------- post cards ---------- */
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem}
+.fp-card{
+  display:flex;flex-direction:column;background:var(--bg2);
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.fp-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 10px 30px rgba(0,255,65,.12)}
+.fp-card-thumb{display:block;position:relative;flex:0 0 auto;height:170px;background:linear-gradient(135deg,#04120a,#0a1f0d);overflow:hidden}
+.fp-card-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.fp-card:hover .fp-card-thumb img{transform:scale(1.05)}
+.fp-card-thumb-ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--mono);font-size:1.7rem;font-weight:700;color:rgba(0,255,65,.22);letter-spacing:.2em;
+}
+.fp-card-body{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.05rem 1.15rem;flex:1 1 auto}
+.fp-card-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.fp-tag{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--green-soft);
+  border:1px solid rgba(0,255,65,.2);border-radius:99px;padding:.15rem .55rem;background:rgba(0,255,65,.05);
+}
+.fp-tag:hover{color:var(--green);border-color:var(--border-strong)}
+.fp-card-title{font-size:1.02rem;line-height:1.55;margin:0;font-weight:700}
+.fp-card-title a{color:#e6ffe6}
+.fp-card-title a:hover{color:var(--green)}
+.fp-card-date{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--muted)}
+.fp-card-excerpt{margin:0;font-size:.85rem;color:rgba(200,255,200,.62);line-height:1.75;flex:1 1 auto}
+.fp-more{
+  align-self:flex-start;margin-top:.35rem;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.1em;color:var(--green);border:1px solid var(--border-strong);
+  border-radius:8px;padding:.4rem .8rem;transition:.18s;
+}
+.fp-more:hover{background:rgba(0,255,65,.12);box-shadow:var(--glow);color:var(--green)}
+
+/* ---------- notice / empty ---------- */
+.fp-notice{
+  border:1px dashed var(--border-strong);border-radius:14px;padding:2rem 1.2rem;
+  text-align:center;color:var(--muted);background:var(--panel);
+}
+.fp-notice h2{font-family:var(--mono);color:var(--green);font-size:2rem;margin:0 0 .5rem}
+.fp-muted{color:var(--muted);font-size:.82rem;margin:.4rem 0}
+
+/* ---------- pager ---------- */
+.fp-pager{display:flex;gap:.7rem;justify-content:space-between;margin-top:1.6rem;flex-wrap:wrap}
+.fp-pager a{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--green);
+  border:1px solid var(--border-strong);border-radius:9px;padding:.5rem .95rem;
+}
+.fp-pager a:hover{background:rgba(0,255,65,.1);box-shadow:var(--glow)}
+
+/* ---------- single post ---------- */
+.fp-post{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:1.6rem 1.5rem 2rem;
+}
+.fp-post-title{
+  font-size:clamp(1.35rem,4.4vw,2rem);line-height:1.5;color:var(--green);
+  margin:0 0 .8rem;text-shadow:0 0 18px rgba(0,255,65,.18);
+}
+.fp-post-meta{
+  display:flex;flex-wrap:wrap;gap:.9rem;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border);
+  padding-bottom:.9rem;margin-bottom:1.3rem;
+}
+.fp-post-body{font-size:.97rem;line-height:2}
+.fp-post-body img{border-radius:12px;border:1px solid var(--border);margin:1rem auto}
+.fp-post-body h2,.fp-post-body h3,.fp-post-body h4{color:var(--green);line-height:1.6;margin:1.6rem 0 .7rem}
+.fp-post-body h2{font-size:1.25rem}
+.fp-post-body h3{font-size:1.1rem}
+.fp-post-body p{margin:0 0 1rem}
+.fp-post-body a{border-bottom:1px dotted rgba(0,255,65,.5)}
+.fp-post-body ul,.fp-post-body ol{padding-inline-start:1.4rem;margin:0 0 1rem}
+.fp-post-body li{margin-bottom:.35rem}
+.fp-post-body blockquote{
+  margin:1rem 0;padding:.8rem 1rem;border-inline-start:3px solid var(--green);
+  background:rgba(0,255,65,.05);border-radius:0 10px 10px 0;color:rgba(200,255,200,.8);
+}
+.fp-post-body pre,.fp-post-body code{font-family:var(--mono);direction:ltr;text-align:left}
+.fp-post-body pre{
+  background:#040a04;border:1px solid var(--border);border-radius:12px;
+  padding:1rem;overflow-x:auto;font-size:.78rem;line-height:1.7;margin:1rem 0;
+}
+.fp-post-body code{background:rgba(0,255,65,.08);border-radius:5px;padding:.1rem .35rem;font-size:.82em}
+.fp-post-body pre code{background:none;padding:0}
+.fp-post-body table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.85rem}
+.fp-post-body th,.fp-post-body td{border:1px solid var(--border);padding:.5rem .7rem}
+.fp-post-body th{background:rgba(0,255,65,.08);color:var(--green)}
+
+/* ---------- sidebar widgets ---------- */
+.fp-widget{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+}
+.fp-widget-head{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--green);
+  padding:.6rem .9rem;border-bottom:1px solid var(--border);background:rgba(0,255,65,.05);
+}
+.fp-widget-title{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--green-soft);
+  padding:.7rem .9rem 0;
+}
+.fp-widget .widget-content,.fp-widget-body{padding:.9rem}
+.fp-profile-body{padding:.9rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem}
+.fp-avatar{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:1.2rem;color:#000;background:var(--green);
+  box-shadow:var(--glow);
+}
+.fp-profile-name{font-weight:700;color:#e6ffe6;font-size:.95rem}
+.fp-profile-bio{font-size:.8rem;color:var(--muted);margin:0;line-height:1.8}
+.fp-btn{
+  display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;
+  color:var(--green);border:1px solid var(--border-strong);border-radius:8px;padding:.38rem .8rem;
+}
+.fp-btn:hover{background:rgba(0,255,65,.12)}
+.fp-socials{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:0 .9rem .95rem}
+.fp-socials a{
+  font-size:.72rem;color:var(--green-soft);border:1px solid rgba(0,255,65,.16);
+  border-radius:8px;padding:.42rem .5rem;text-align:center;transition:.18s;
+}
+.fp-socials a:hover{color:var(--green);border-color:var(--border-strong);background:var(--green-faint)}
+.fp-labels{list-style:none;margin:0;padding:.75rem .9rem .95rem;display:flex;flex-direction:column;gap:.35rem}
+.fp-labels li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem}
+.fp-labels a{color:var(--green-soft)}
+.fp-labels a:hover{color:var(--green)}
+.fp-count{
+  font-family:var(--mono);font-size:.6rem;color:var(--muted);
+  border:1px solid rgba(0,255,65,.15);border-radius:99px;padding:0 .45rem;
+}
+.fp-popular{list-style:none;margin:0;padding:.8rem .9rem 1rem;display:flex;flex-direction:column;gap:.6rem}
+.fp-popular li{display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;line-height:1.65}
+.fp-pop-num{
+  flex:0 0 22px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:.6rem;color:var(--green);border:1px solid var(--border);
+  background:rgba(0,255,65,.06);margin-top:.15rem;
+}
+.fp-popular a{color:rgba(200,255,200,.8)}
+.fp-popular a:hover{color:var(--green)}
+
+/* ---------- footer ---------- */
+.fp-footer{
+  margin-top:auto;border-top:1px solid var(--border);background:rgba(0,0,0,.7);
+  position:relative;z-index:2;
+}
+.fp-footer-inner{
+  max-width:1180px;margin:0 auto;padding:1.6rem 1.1rem;
+  display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center;
+}
+.fp-footer-logo{
+  font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--green);
+  letter-spacing:.3em;text-shadow:var(--glow);
+}
+.fp-footer-text{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--muted)}
+.fp-footer-links{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center}
+.fp-footer-links a{font-size:.75rem;color:var(--green-soft)}
+.fp-footer-links a:hover{color:var(--green)}
+.fp-top{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--green-soft);
+  border:1px solid var(--border);border-radius:8px;padding:.35rem .8rem;cursor:pointer;background:transparent;
+}
+
+/* ---------- layout editor ---------- */
+body#layout .fp-layout{display:block}
+body#layout .fp-side{width:100%}
+body#layout .fp-card,body#layout .fp-widget{border:1px dashed rgba(0,255,65,.4)}
+
+/* ---------- small screens ---------- */
+@media (max-width:720px){
+  .fp-nav{display:none}
+  .fp-burger{display:block}
+  .fp-hero{padding:1.8rem 1rem 1rem}
+  .fp-hero-desc{font-size:.85rem}
+  .fp-grid{grid-template-columns:minmax(0,1fr)}
+  .fp-card-thumb{height:150px}
+  .fp-post{padding:1.2rem 1rem 1.6rem}
+  .fp-socials{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  #fpMatrix{display:none}
+}
+
+]]></b:skin>
+</head>
+<body>
+<div id='fpBoot'>
+<div class='fp-boot-logo'>FP</div>
+<div class='fp-boot-sub'>FOURTH PYRAMID</div>
+<div class='fp-boot-bar'><span id='fpBootBar'></span></div>
+<div class='fp-boot-pct' id='fpBootPct'>000%</div>
+</div>
+<canvas id='fpMatrix'></canvas>
+<div id='fpVignette'></div>
+<div class='fp-shell'>
+<header class='fp-header'>
+<b:section id='header' maxwidgets='1' name='Header' showaddelement='no'>
+<b:widget id='Header1' locked='true' title='FOURTH PYRAMID' type='Header' version='2' visible='true'>
+<b:includable id='main'>
+<div class='fp-topbar'>
+<a class='fp-logo' expr:href='data:blog.homepageUrl'>
+<span class='fp-logo-mark'>FP</span>
+<span class='fp-logo-text'>
+<span class='fp-site-name'><data:title/></span>
+<span class='fp-site-sub'>CYBER // DEV // TUTORIALS</span>
+</span>
+</a>
+<nav class='fp-nav'>
+<a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تطبيقات&quot;'>التطبيقات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/شروحات&quot;'>شروحات يوتيوب</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/المشاريع&quot;'>المشاريع</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تريمكس&quot;'>تريمكس</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الثغرات&quot;'>الثغرات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الأمن السيبراني&quot;'>الأمن السيبراني</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الكتب&quot;'>الكتب</a>
+</nav>
+<button aria-label='القائمة' class='fp-burger' id='fpBurger' type='button'>&#9776;</button>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+<div class='fp-mobile' id='fpMobile'>
+<div class='fp-mobile-panel'>
+<div class='fp-mobile-head'>
+<span>MENU</span>
+<button aria-label='إغلاق' class='fp-mobile-close' id='fpClose' type='button'>&#10005;</button>
+</div>
+<div class='fp-mobile-links'>
+<a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تطبيقات&quot;'>التطبيقات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/شروحات&quot;'>شروحات يوتيوب</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/المشاريع&quot;'>المشاريع</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تريمكس&quot;'>تريمكس</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الثغرات&quot;'>الثغرات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الأمن السيبراني&quot;'>الأمن السيبراني</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الكتب&quot;'>الكتب</a>
+</div>
+</div>
+</div>
+</header>
+<b:if cond='data:view.isHomepage'>
+<section class='fp-hero'>
+<span class='fp-hero-tag'>// FOURTH PYRAMID // SYSTEM ONLINE</span>
+<h1 class='fp-hero-title'>FOURTH PYRAMID</h1>
+<p class='fp-hero-desc'>مكان واحد لكل شروحات الأمن السيبراني، التطبيقات، المشاريع، والكتب — بشغل عملي وملفات جاهزة.</p>
+<form class='fp-search' expr:action='data:blog.homepageUrl path &quot;search&quot;' method='get' role='search'>
+<input aria-label='بحث' autocomplete='off' name='q' placeholder='ابحث عن مقالة، شرح، أداة...' type='text'/>
+<button type='submit'>بحث</button>
+</form>
+<div class='fp-chips'>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تطبيقات&quot;'># تطبيقات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/شروحات&quot;'># شروحات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/المشاريع&quot;'># مشاريع</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/تريمكس&quot;'># تريمكس</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/كالي لينكس&quot;'># كالي لينكس</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الثغرات&quot;'># ثغرات</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الذكاء الاصطناعي&quot;'># ذكاء اصطناعي</a>
+<a expr:href='data:blog.homepageUrl path &quot;search/label/الكتب&quot;'># كتب</a>
+</div>
+</section>
+</b:if>
+
+<main class='fp-main'>
+<div class='fp-layout'>
+<div class='fp-content'>
+<b:section id='main' maxwidgets='1' name='Posts' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='showDateHeader'>false</b:widget-setting>
+<b:widget-setting name='showAuthor'>true</b:widget-setting>
+<b:widget-setting name='showLabels'>true</b:widget-setting>
+<b:widget-setting name='showTimestamp'>true</b:widget-setting>
+<b:widget-setting name='showCommentLink'>true</b:widget-setting>
+<b:widget-setting name='showBacklinks'>false</b:widget-setting>
+<b:widget-setting name='showInlineAds'>false</b:widget-setting>
+<b:widget-setting name='showShareButtons'>false</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main' var='this'>
+<b:if cond='data:view.isError'>
+<div class='fp-notice'>
+<h2>404</h2>
+<p>الصفحة اللي بتدور عليها مش موجودة.</p>
+<a class='fp-more' expr:href='data:blog.homepageUrl'>الرجوع للرئيسية</a>
+</div>
+<b:elseif cond='data:view.isSingleItem'/>
+<b:loop values='data:posts' var='post'>
+<b:include data='post' name='postFull'/>
+</b:loop>
+<b:else/>
+<b:if cond='data:view.isLabelSearch'>
+<div class='fp-listhead'>التصنيف: <b><data:view.search.label/></b></div>
+<b:elseif cond='data:view.isSearch'/>
+<div class='fp-listhead'>نتائج البحث عن: <b><data:view.search.query/></b></div>
+<b:elseif cond='data:view.isArchive'/>
+<div class='fp-listhead'>الأرشيف: <b><data:view.archive.rangeMessage/></b></div>
+</b:if>
+<b:if cond='data:posts'>
+<div class='fp-sechead'><h2>// LATEST.exe</h2><i></i></div>
+<div class='fp-grid'>
+<b:loop values='data:posts' var='post'>
+<b:include data='post' name='postCard'/>
+</b:loop>
+</div>
+<b:else/>
+<div class='fp-notice'>
+<h2>&gt;_</h2>
+<p>مفيش مقالات هنا لسه. أول ما تنشر أول مقال هتلاقيه هنا.</p>
+<a class='fp-more' expr:href='data:blog.homepageUrl'>الرئيسية</a>
+</div>
+</b:if>
+<b:include name='pager'/>
+</b:if>
+</b:includable>
+<b:includable id='postCard' var='post'>
+<article class='fp-card'>
+<a class='fp-card-thumb' expr:href='data:post.url'>
+<b:if cond='data:post.featuredImage'>
+<img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/>
+<b:else/>
+<span class='fp-card-thumb-ph'>FP</span>
+</b:if>
+</a>
+<div class='fp-card-body'>
+<b:if cond='data:post.labels'>
+<div class='fp-card-tags'>
+<b:loop values='data:post.labels' var='label'>
+<a class='fp-tag' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+</b:loop>
+</div>
+</b:if>
+<h2 class='fp-card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+<time class='fp-card-date' expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+<p class='fp-card-excerpt'><data:post.snippets.short/></p>
+<a class='fp-more' expr:href='data:post.url'>اقرأ المزيد &#8592;</a>
+</div>
+</article>
+</b:includable>
+<b:includable id='postFull' var='post'>
+<article class='fp-post'>
+<h1 class='fp-post-title'><data:post.title/></h1>
+<div class='fp-post-meta'>
+<time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+<b:if cond='data:post.author.name'><span><data:post.author.name/></span></b:if>
+<b:if cond='data:post.numberOfComments'><span>تعليقات: <data:post.numberOfComments/></span></b:if>
+</div>
+<b:if cond='data:post.labels'>
+<div class='fp-card-tags'>
+<b:loop values='data:post.labels' var='label'>
+<a class='fp-tag' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+</b:loop>
+</div>
+</b:if>
+<div class='fp-post-body'><data:post.body/></div>
+<b:include cond='data:post.allowComments' data='post' name='commentPicker'/>
+</article>
+</b:includable>
+<b:includable id='pager'>
+<nav class='fp-pager'>
+<b:if cond='data:newerPageUrl'>
+<a expr:href='data:newerPageUrl' rel='prev'>الأحدث &#8594;</a>
+</b:if>
+<b:if cond='data:olderPageUrl'>
+<a expr:href='data:olderPageUrl' rel='next'>الأقدم &#8592;</a>
+</b:if>
+</nav>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+<aside class='fp-side'>
+<b:section id='sidebar' name='Sidebar' preferred='yes' showaddelement='yes'>
+<b:widget id='Profile1' locked='false' title='عن الكاتب' type='Profile' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='showaboutme'>true</b:widget-setting>
+<b:widget-setting name='showlocation'>false</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main' var='this'>
+<div class='fp-widget'>
+<div class='fp-widget-head'>// PROFILE.exe</div>
+<div class='fp-profile-body'>
+<div class='fp-avatar'>FP</div>
+<b:if cond='data:displayname'><div class='fp-profile-name'><data:displayname/></div></b:if>
+<b:if cond='data:aboutme'><p class='fp-profile-bio'><data:aboutme/></p></b:if>
+<b:if cond='data:userUrl'><a class='fp-btn' expr:href='data:userUrl' rel='nofollow'>الملف الشخصي الكامل</a></b:if>
+</div>
+<div class='fp-socials'>
+<a href='https://t.me/dmxnclp' rel='noopener' target='_blank'>&#9992; تيليجرام</a>
+<a href='https://youtube.com/@fourth_pyr4mid' rel='noopener' target='_blank'>&#9654; يوتيوب</a>
+<a href='https://www.tiktok.com/@fourth_pyramid' rel='noopener' target='_blank'>TikTok</a>
+<a href='https://www.facebook.com/share/1BGN6XdMuu/' rel='noopener' target='_blank'>Facebook</a>
+<a href='https://github.com/Pyr4mid' rel='noopener' target='_blank'>GitHub</a>
+<a href='https://t.me/l1w_a1i' rel='noopener' target='_blank'>&#9993; تواصل</a>
+</div>
+</div>
+</b:includable>
+</b:widget>
+<b:widget id='Label1' locked='false' title='الأقسام' type='Label' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='display'>LIST</b:widget-setting>
+<b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+<b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+<b:widget-setting name='showType'>ALL</b:widget-setting>
+<b:widget-setting name='selectedLabelsList'/>
+</b:widget-settings>
+<b:includable id='main' var='this'>
+<div class='fp-widget'>
+<div class='fp-widget-head'>// SECTIONS.exe</div>
+<b:if cond='data:title'><div class='fp-widget-title'><data:title/></div></b:if>
+<b:if cond='data:labels'>
+<ul class='fp-labels'>
+<b:loop values='data:labels' var='label'>
+<li><a expr:href='data:label.url'><data:label.name/></a><span class='fp-count'><data:label.count/></span></li>
+</b:loop>
+</ul>
+<b:else/>
+<p class='fp-muted' style='padding:.2rem .9rem 1rem'>مفيش تصنيفات لسه — أول ما تحط Label على مقال هيظهر هنا.</p>
+</b:if>
+</div>
+</b:includable>
+</b:widget>
+<b:widget id='PopularPosts1' locked='false' title='الأكثر قراءة' type='PopularPosts' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+<b:widget-setting name='showThumbnails'>true</b:widget-setting>
+<b:widget-setting name='showSnippets'>false</b:widget-setting>
+<b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main' var='this'>
+<div class='fp-widget'>
+<div class='fp-widget-head'>// TOP.exe</div>
+<b:if cond='data:posts'>
+<ol class='fp-popular'>
+<b:loop index='i' values='data:posts' var='post'>
+<li>
+<span class='fp-pop-num'><b:eval expr='data:i + 1'/></span>
+<a expr:href='data:post.url'><data:post.title/></a>
+</li>
+</b:loop>
+</ol>
+<b:else/>
+<p class='fp-muted' style='padding:.2rem .9rem 1rem'>مفيش بيانات كفاية لسه.</p>
+</b:if>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</aside>
+</div>
+</main>
+<footer class='fp-footer'>
+<b:section id='footer' name='Footer' showaddelement='yes'>
+<b:widget id='Attribution1' locked='false' title='' type='Attribution' version='2' visible='true'>
+<b:includable id='main'>
+<div class='fp-footer-inner'>
+<div class='fp-footer-logo'>FOURTH PYRAMID</div>
+<div class='fp-footer-links'>
+<a href='https://t.me/dmxnclp' rel='noopener' target='_blank'>تيليجرام</a>
+<a href='https://youtube.com/@fourth_pyr4mid' rel='noopener' target='_blank'>يوتيوب</a>
+<a href='https://www.tiktok.com/@fourth_pyramid' rel='noopener' target='_blank'>TikTok</a>
+<a href='https://github.com/Pyr4mid' rel='noopener' target='_blank'>GitHub</a>
+<a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+</div>
+<div class='fp-footer-text'>كل الحقوق محفوظة &#169; <data:blog.title/></div>
+<button class='fp-top' id='fpTop' type='button'>BACK TO TOP &#8593;</button>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</footer>
+</div>
+<script>
+//<![CDATA[
+(function(){
+var d=document;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var boot=d.getElementById('fpBoot'),bar=d.getElementById('fpBootBar'),pct=d.getElementById('fpBootPct');
+var p=0;
+function finish(){if(boot){d.body.classList.add('fp-ready');}}
+function tick(){
+p+=Math.random()*24+9;if(p>100){p=100;}
+if(bar){bar.style.width=p+'%';}
+if(pct){var n=Math.round(p);pct.textContent=(n<10?'00':(n<100?'0':''))+n+'%';}
+if(p<100){setTimeout(tick,80);}else{setTimeout(finish,220);}
+}
+if(boot){setTimeout(tick,100);}else{finish();}
+setTimeout(finish,2600);
+var burger=d.getElementById('fpBurger'),mobile=d.getElementById('fpMobile'),closeBtn=d.getElementById('fpClose');
+if(burger&&mobile){burger.onclick=function(){mobile.classList.add('fp-open');};}
+if(closeBtn&&mobile){closeBtn.onclick=function(){mobile.classList.remove('fp-open');};}
+var topBtn=d.getElementById('fpTop');
+if(topBtn){topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};}
+if(!reduce){
+var cv=d.getElementById('fpMatrix');
+if(cv&&cv.getContext){
+var ctx=cv.getContext('2d'),cols=0,drops=[],fs=15;
+var chars='01{}[]<>/\\|=+*#$%&'.split('');
+function size(){cv.width=window.innerWidth;cv.height=window.innerHeight;cols=Math.floor(cv.width/fs);drops=[];for(var i=0;i<cols;i++){drops[i]=Math.floor(Math.random()*-60);}}
+size();
+window.addEventListener('resize',size);
+setInterval(function(){
+ctx.fillStyle='rgba(0,0,0,0.09)';ctx.fillRect(0,0,cv.width,cv.height);
+ctx.fillStyle='#00ff41';ctx.font=fs+'px monospace';
+for(var i=0;i<cols;i++){
+ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
+if(drops[i]*fs>cv.height&&Math.random()>0.975){drops[i]=0;}
+drops[i]++;
+}
+},95);
+}
+}
+})();
+//]]>
+</script>
+</body>
+</html>

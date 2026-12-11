@@ -9,13 +9,68 @@
     "updated": "2026-12-11"
   },
   "categories": [
-    { "id": "tools", "name": "أدوات" },
-    { "id": "security", "name": "أمن وحماية" },
-    { "id": "education", "name": "تعليم" },
-    { "id": "productivity", "name": "إنتاجية" },
-    { "id": "media", "name": "وسائط" },
-    { "id": "games", "name": "ألعاب" },
-    { "id": "other", "name": "أخرى" }
+    {
+      "id": "tools",
+      "name": "أدوات"
+    },
+    {
+      "id": "security",
+      "name": "أمن وحماية"
+    },
+    {
+      "id": "education",
+      "name": "تعليم"
+    },
+    {
+      "id": "productivity",
+      "name": "إنتاجية"
+    },
+    {
+      "id": "media",
+      "name": "وسائط"
+    },
+    {
+      "id": "games",
+      "name": "ألعاب"
+    },
+    {
+      "id": "other",
+      "name": "أخرى"
+    }
   ],
-  "apps": []
+  "apps": [
+    {
+      "id": "test-app",
+      "name": "تطبيق تجريبي",
+      "developer": "PYRAMID APP",
+      "category": "tools",
+      "icon": "",
+      "description": "تطبيق تجريبي للتحقق من شكل البطاقات وأزرار التحميل المتعددة. هيتم حذفه بعد الاختبار.",
+      "version": "1.2.0",
+      "size": "8 MB",
+      "updated": "2026-12-11",
+      "featured": true,
+      "published": true,
+      "screenshots": [],
+      "source_url": "https://example.com/app",
+      "sources": [
+        {
+          "name": "Google Play",
+          "url": "https://play.google.com/store/apps",
+          "primary": true,
+          "order": 1
+        },
+        {
+          "name": "APKPure",
+          "url": "https://apkpure.com/",
+          "order": 2
+        },
+        {
+          "name": "Direct Download",
+          "url": "https://example.com/app.apk",
+          "order": 3
+        }
+      ]
+    }
+  ]
 }

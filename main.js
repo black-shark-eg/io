@@ -264,6 +264,8 @@
         if (document.getElementById('app-detail')) { renderDetail(); return; }
         var input = document.getElementById('search');
         if (input) {
+          var q0 = new URLSearchParams(location.search).get('q');
+          if (q0) { state.q = q0.trim(); input.value = state.q; }
           input.addEventListener('input', function () {
             state.q = input.value.trim();
             renderGrid();

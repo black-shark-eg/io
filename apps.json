@@ -9,13 +9,135 @@
     "updated": "2026-12-11"
   },
   "categories": [
-    { "id": "tools", "name": "أدوات" },
-    { "id": "security", "name": "أمن وحماية" },
-    { "id": "education", "name": "تعليم" },
-    { "id": "productivity", "name": "إنتاجية" },
-    { "id": "media", "name": "وسائط" },
-    { "id": "games", "name": "ألعاب" },
-    { "id": "other", "name": "أخرى" }
+    {
+      "id": "tools",
+      "name": "أدوات"
+    },
+    {
+      "id": "security",
+      "name": "أمن وحماية"
+    },
+    {
+      "id": "education",
+      "name": "تعليم"
+    },
+    {
+      "id": "productivity",
+      "name": "إنتاجية"
+    },
+    {
+      "id": "media",
+      "name": "وسائط"
+    },
+    {
+      "id": "games",
+      "name": "ألعاب"
+    },
+    {
+      "id": "other",
+      "name": "أخرى"
+    }
   ],
-  "apps": []
+  "apps": [
+    {
+      "id": "pyramid-tools",
+      "name": "Pyramid Tools",
+      "developer": "Fourth Pyramid",
+      "category": "tools",
+      "icon": "",
+      "description": "مجموعة أدوات متكاملة للهاتف الذكي في تطبيق واحد.",
+      "version": "1.0.0",
+      "size": "9 MB",
+      "updated": "2026-12-10",
+      "featured": true,
+      "published": true,
+      "screenshots": [],
+      "source_url": "https://example.com/pyramid-tools",
+      "sources": [
+        {
+          "name": "Google Play",
+          "url": "https://play.google.com/store/apps",
+          "primary": true,
+          "order": 1
+        },
+        {
+          "name": "APKPure",
+          "url": "https://apkpure.com/",
+          "order": 2
+        },
+        {
+          "name": "Direct Download",
+          "url": "https://example.com/pyramid-tools.apk",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "secure-lite",
+      "name": "Secure Lite",
+      "developer": "Fourth Pyramid",
+      "category": "security",
+      "icon": "",
+      "description": "أمان وخصوصية أكتر لهاتفك مع حماية بسيطة وسريعة.",
+      "version": "2.1.0",
+      "size": "6 MB",
+      "updated": "2026-12-09",
+      "featured": false,
+      "published": true,
+      "screenshots": [],
+      "source_url": "",
+      "sources": [
+        {
+          "name": "Google Play",
+          "url": "https://play.google.com/store/apps",
+          "primary": true,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "fast-booster",
+      "name": "Fast Booster",
+      "developer": "Fourth Pyramid",
+      "category": "productivity",
+      "icon": "",
+      "description": "تسريع أداء جهازك وتنظيف الملفات المؤقتة في خطوة واحدة.",
+      "version": "1.5.2",
+      "size": "11 MB",
+      "updated": "2026-12-08",
+      "featured": false,
+      "published": true,
+      "screenshots": [],
+      "source_url": "",
+      "sources": [
+        {
+          "name": "APKPure",
+          "url": "https://apkpure.com/",
+          "primary": true,
+          "order": 1
+        },
+        {
+          "name": "MediaFire",
+          "url": "https://www.mediafire.com/",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "media-player",
+      "name": "Media Player",
+      "developer": "Fourth Pyramid",
+      "category": "media",
+      "icon": "",
+      "description": "مشغل وسائط احترافي بجودة عالية وواجهة سهلة.",
+      "version": "3.0.0",
+      "size": "14 MB",
+      "updated": "2026-12-07",
+      "featured": false,
+      "published": true,
+      "screenshots": [],
+      "source_url": "",
+      "sources": []
+    }
+  ]
 }

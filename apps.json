@@ -1,21 +1,58 @@
 {
   "site": {
-    "name": "PYRAMID APP",
-    "tagline": "منصة تطبيقات أندرويد",
-    "description": "منصة عربية لعرض تطبيقات أندرويد مع مصادر تحميل متعددة لكل تطبيق.",
+    "name": "CYBER HUB",
+    "tagline": "تطبيقات وأدوات تقنية",
+    "description": "CYBER HUB هي منصة متخصصة في التطبيقات والأدوات والبرمجيات التقنية، تهدف إلى توفير مجموعة متكاملة من الحلول الرقمية في مكان واحد.",
     "owner": "Fourth Pyramid",
     "github": "https://github.com/Pyr4mid",
     "youtube": "https://www.youtube.com/@fourth_pyr4mid",
-    "updated": "2026-12-11"
+    "updated": "2026-12-13"
   },
   "categories": [
-    { "id": "tools", "name": "أدوات" },
-    { "id": "security", "name": "أمن وحماية" },
-    { "id": "education", "name": "تعليم" },
-    { "id": "productivity", "name": "إنتاجية" },
-    { "id": "media", "name": "وسائط" },
-    { "id": "games", "name": "ألعاب" },
-    { "id": "other", "name": "أخرى" }
+    {
+      "id": "prog",
+      "name": "البرمجة والتطوير"
+    },
+    {
+      "id": "security",
+      "name": "الأمن السيبراني"
+    },
+    {
+      "id": "linux",
+      "name": "Linux / Termux"
+    },
+    {
+      "id": "ai",
+      "name": "الذكاء الاصطناعي"
+    },
+    {
+      "id": "re",
+      "name": "الهندسة العكسية"
+    },
+    {
+      "id": "analysis",
+      "name": "تحليل التطبيقات"
+    },
+    {
+      "id": "files",
+      "name": "إدارة الملفات"
+    },
+    {
+      "id": "browsers",
+      "name": "المتصفحات"
+    },
+    {
+      "id": "vpn",
+      "name": "خدمات VPN"
+    },
+    {
+      "id": "os",
+      "name": "أنظمة التشغيل"
+    },
+    {
+      "id": "learn",
+      "name": "موارد تعليمية"
+    }
   ],
   "apps": []
 }

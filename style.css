@@ -389,3 +389,7 @@ main{padding:16px 0 40px}
 /* ===== minimal footer (home) ===== */
 .site-foot--minimal{background:transparent;color:var(--muted);margin-top:24px;padding:8px 0 22px;border-top:0}
 .foot-credit{font-size:12px;text-align:center;color:var(--muted)}
+
+/* nav sits at the far left, logo at the right */
+.nav{justify-content:flex-end}
+.head-in{justify-content:space-between}

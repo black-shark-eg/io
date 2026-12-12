@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="PYRAMID APP">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="CYBER HUB">
   <defs>
-    <linearGradient id="pg" x1="0.1" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#38BDF8"/>
-      <stop offset="0.45" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#4C1D95"/>
+    <linearGradient id="chg" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#6C63FF"/>
+      <stop offset="1" stop-color="#FE1010"/>
     </linearGradient>
   </defs>
-  <path d="M36 6 66 60H6L36 6Z" fill="url(#pg)"/>
-  <path d="M36 27 49 49H23L36 27Z" fill="#FFFFFF" opacity="0.9"/>
-  <path d="M36 40 42 49H30L36 40Z" fill="#4C1D95" opacity="0.55"/>
+  <rect x="0" y="0" width="72" height="72" rx="18" fill="url(#chg)"/>
+  <path d="M36 12 54 19v15c0 11-7.4 19.6-18 25-10.6-5.4-18-14-18-25V19l18-7Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" opacity=".95"/>
+  <path d="M28 30l-5 6 5 6M44 30l5 6-5 6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

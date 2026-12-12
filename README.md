@@ -1,63 +1,41 @@
-# PYRAMID APP — io
+# CYBER HUB
 
-منصة عرض تطبيقات أندرويد. الموقع ثابت (HTML/CSS/JS) ومستضاف على GitHub Pages:
+منصة عربية RTL لعرض التطبيقات والأدوات والبرمجيات التقنية.
+كل تطبيق له صفحة مستقلة فيها الوصف وبياناته وروابط التحميل من كل مصادره،
+وعدد أزرار التحميل بيتحدد من عدد المصادر المضافة للتطبيق.
 
-https://pyramid-apps.github.io/io/
+- الموقع: https://pyr4mid.github.io/io/
 
 ## الملفات
-
-| ملف | الوظيفة |
-| --- | --- |
-| `index.html` | الصفحة الرئيسية: بحث، تصنيفات، مميز، أحدث التطبيقات |
-| `app.html` | صفحة تفاصيل تطبيق (`app.html?id=<id>`) مع أزرار التحميل |
-| `about.html` | صفحة «عن الموقع»: نبذة عن المنصة وكل روابط التواصل |
-| `more.html` | تحويل قديم إلى `about.html` |
-| `apps.json` | بيانات كل التطبيقات والتصنيفات — المصدر الوحيد للمحتوى |
-| `style.css` | التصميم (RTL، خلفية بيضاء، لمسات بنفسجية) |
-| `main.js` | قراءة `apps.json` وبناء الواجهة وأزرار التحميل |
-| `logo.svg` / `favicon.svg` | الشعار |
+- `index.html` الرئيسية (هيرو، بحث، أحدث التطبيقات، الأقسام)
+- `category.html` صفحة الأقسام (`?c=<id>`)
+- `app.html` صفحة التطبيق (`?id=<id>`)
+- `about.html` عن الموقع والروابط
+- `style.css` التصميم
+- `main.js` قراءة `apps.json` وبناء الصفحات
+- `apps.json` بيانات الموقع والتصنيفات والتطبيقات
 
 ## إضافة تطبيق
-
-أضف كائنًا جديدًا داخل `apps` في `apps.json`:
+أضف كائنًا داخل `apps` في `apps.json`:
 
 ```json
 {
-  "id": "my-app",
+  "id": "app-id",
   "name": "اسم التطبيق",
-  "developer": "اسم المطور",
-  "category": "tools",
-  "icon": "https://example.com/icon.png",
-  "description": "وصف التطبيق.",
+  "developer": "المطور",
+  "category": "security",
   "version": "1.0.0",
   "size": "12 MB",
-  "updated": "2026-12-11",
-  "featured": true,
-  "published": true,
-  "screenshots": ["https://example.com/s1.png"],
-  "source_url": "https://example.com/app",
+  "updated": "2026-12-13",
+  "description": "الوصف",
+  "icon": "https://.../icon.png",
+  "cover": "https://.../cover.png",
+  "screenshots": [],
+  "source_url": "https://...",
   "sources": [
-    { "name": "Google Play", "url": "https://play.google.com/store/apps/details?id=...", "primary": true, "order": 1 },
-    { "name": "APKPure", "url": "https://apkpure.com/...", "order": 2 }
+    { "name": "GitHub", "url": "https://...", "primary": true, "order": 1 }
   ]
 }
 ```
 
-- `id` لازم يكون فريد (حروف إنجليزية صغيرة وأرقام وشرطات) لأنه بيستخدم في رابط صفحة التفاصيل.
-- كل عنصر في `sources` = زر تحميل واحد. الأزرار بتتولد تلقائيًا من عدد المصادر، مفيش أزرار ثابتة في الكود.
-- `primary: true` بيخلي الزر هو الأساسي (لون بنفسجي). لو مفيش مصدر أساسي، أول مصدر بياخد الدور.
-- `order` بيتحكم في ترتيب الأزرار.
-- `published: false` بيخفي التطبيق من الموقع بدون حذف بياناته.
-- `featured: true` بيحطه في قسم «التطبيقات المميزة».
-- التصنيفات موجودة في `categories` في نفس الملف.
-
-## الأمان
-
-- مفيش أي توكن أو مفتاح داخل ملفات الموقع.
-- الموقع للقراءة فقط: كل التعديلات بتتعمل على `apps.json` عن طريق صاحب الحساب.
-
-## الترخيص
-
-كل التطبيقات المعروضة ملك لأصحابها، وتُنشر بموافقة مالكها فقط.
-
-> ملاحظة: لما تعدّل `style.css` أو `main.js`، زوّد رقم النسخة في الروابط جوه صفحات HTML (`style.css?v=2` → `?v=3`) عشان المتصفح ما يعرضش نسخة قديمة من الكاش.
+`icon` و`cover` و`screenshots` اختيارية. لو مفيش صورة، الكارت بيعرض حرف اسم التطبيق على خلفية متدرجة.

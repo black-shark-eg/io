@@ -410,19 +410,40 @@
         })
         .catch(function () { return fetchData(i + 1); });
     }
-    fetchData(0)
-      .then(function (data) {
+    function showLoading() {
+      var host = document.getElementById('app-detail') || document.getElementById('home-grid');
+      if (!host || host.children.length) return;
+      host.appendChild(el('div', { class: 'state' }, [
+        el('b', { text: 'بيتم تحميل التطبيقات…' }),
+        el('span', { text: 'البيانات بتيجي من النت، وممكن تاخد لحظة على اتصال بطيء.' })
+      ]));
+    }
+    function applyData(data) {
         DATA = data && typeof data === 'object' ? data : {};
         DATA.apps = Array.isArray(DATA.apps) ? DATA.apps : [];
         DATA.categories = Array.isArray(DATA.categories) ? DATA.categories : [];
         syncSortButton();
         var sbtn = document.getElementById('sort-toggle');
-        if (sbtn) sbtn.addEventListener('click', toggleSort);
+        if (sbtn && !sbtn.getAttribute('data-bound')) { sbtn.setAttribute('data-bound', '1'); sbtn.addEventListener('click', toggleSort); }
         if (document.getElementById('app-detail')) { renderDetail(); return; }
         if (document.getElementById('cat-list')) { bootCategory(); return; }
         bootHome();
+    }
+    try {
+      var cached = localStorage.getItem('bs-data-v1');
+      if (cached) {
+        var cd = JSON.parse(cached);
+        if (cd && Array.isArray(cd.apps) && cd.apps.length) applyData(cd);
+      }
+    } catch (e) {}
+    showLoading();
+    fetchData(0)
+      .then(function (data) {
+        try { localStorage.setItem('bs-data-v1', JSON.stringify(data)); } catch (e) {}
+        applyData(data);
       })
       .catch(function (err) {
+        if (DATA && Array.isArray(DATA.apps) && DATA.apps.length) { if (window.console) console.error(err); return; }
         emptyState(document.getElementById('empty'), 'تعذّر تحميل بيانات التطبيقات', 'جرّب تحديث الصفحة بعد شوية.');
         var host = document.getElementById('app-detail');
         if (host) {

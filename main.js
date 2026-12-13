@@ -1,4 +1,4 @@
-/* CYBER HUB — عرض التطبيقات من apps.json */
+/* BLACK SHARK — عرض التطبيقات من apps.json */
 (function () {
   'use strict';
 
@@ -202,7 +202,7 @@
         icoWrap,
         el('div', { class: 'row-info' }, [
           el('h3', { text: app.name }),
-          el('span', { class: 'row-dev', text: app.developer || 'CYBER HUB' }),
+          el('span', { class: 'row-dev', text: app.developer || 'BLACK SHARK' }),
           el('p', { class: 'row-desc', text: app.description || '' })
         ])
       ]),
@@ -226,7 +226,7 @@
     if (t) t.textContent = title;
     var crumb = document.getElementById('crumb-name');
     if (crumb) crumb.textContent = title;
-    document.title = title + ' — CYBER HUB';
+    document.title = title + ' — BLACK SHARK';
 
     var chips = document.getElementById('categories');
     if (chips) {
@@ -272,14 +272,14 @@
       ]));
       return;
     }
-    document.title = app.name + ' — CYBER HUB';
+    document.title = app.name + ' — BLACK SHARK';
 
     host.appendChild(el('section', { class: 'app-head' }, [
       el('div', { class: 'app-head-ico' }, [iconNode(app, 'app-icon-lg')]),
       el('div', { class: 'app-meta' }, [
         app.category ? el('span', { class: 'pill brand', text: categoryName(app.category) }) : null,
         app.updated ? el('span', { class: 'pill' }, [el('span', { text: 'آخر تحديث: ' }), el('bdi', { text: app.updated })]) : null,
-        el('span', { class: 'pill', text: app.developer || 'CYBER HUB' })
+        el('span', { class: 'pill', text: app.developer || 'BLACK SHARK' })
       ]),
       el('h1', { class: 'app-h1', text: app.name }),
       el('div', { class: 'app-stats' }, [
@@ -350,7 +350,7 @@
         el('div', {}, [el('span', { text: 'الإصدار' }), el('b', { text: app.version || '—' })]),
         el('div', {}, [el('span', { text: 'الحجم' }), el('b', { text: app.size || '—' })]),
         el('div', {}, [el('span', { text: 'آخر تحديث' }), el('b', {}, [el('bdi', { text: app.updated || '—' })])]),
-        el('div', {}, [el('span', { text: 'المطور' }), el('b', { text: app.developer || 'CYBER HUB' })]),
+        el('div', {}, [el('span', { text: 'المطور' }), el('b', { text: app.developer || 'BLACK SHARK' })]),
         el('div', {}, [el('span', { text: 'التصنيف' }), el('b', { text: categoryName(app.category) || '—' })])
       ])
     ]));

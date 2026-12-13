@@ -179,7 +179,7 @@
       });
     }
     var form = document.querySelector('.searchbar');
-    if (form) {
+    if (form && document.getElementById('apps')) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         state.q = (input && input.value.trim()) || '';

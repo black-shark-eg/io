@@ -377,7 +377,7 @@
       list.forEach(function (s, i) {
         var isPrimary = s.primary || (!hasPrimary && i === 0);
         box.appendChild(el('a', {
-          class: 'src-btn' + (isPrimary ? ' is-primary' : '') + (s.color && s.color !== 'blue' ? ' c-' + s.color : ''),
+          class: 'src-btn' + (isPrimary ? ' is-primary' : '') + ' c-' + ((s.color === 'green' || s.color === 'red') ? s.color : 'blue'),
           href: s.url, target: '_blank', rel: 'noopener noreferrer'
         }, [
           el('span', { text: s.name }),

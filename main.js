@@ -380,10 +380,7 @@
           class: 'src-btn' + (isPrimary ? ' is-primary' : '') + (s.color && s.color !== 'blue' ? ' c-' + s.color : ''),
           href: s.url, target: '_blank', rel: 'noopener noreferrer'
         }, [
-          el('span', {}, [
-            el('span', { text: 'تحميل' }),
-            el('span', { class: 'src-name', text: ' — ' + s.name })
-          ]),
+          el('span', { text: s.name }),
           svgIcon('download')
         ]));
       });

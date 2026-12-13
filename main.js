@@ -116,7 +116,8 @@
     return (app.sources || [])
       .filter(function (s) { return s && s.name && safeUrl(s.url); })
       .map(function (s, i) {
-        return { name: s.name, url: safeUrl(s.url), primary: s.primary === true, order: typeof s.order === 'number' ? s.order : i };
+        var col = (s.color === 'green' || s.color === 'red') ? s.color : 'blue';
+        return { name: s.name, url: safeUrl(s.url), primary: s.primary === true, order: typeof s.order === 'number' ? s.order : i, color: col };
       })
       .sort(function (a, b) { return a.order - b.order; });
   }
@@ -376,7 +377,7 @@
       list.forEach(function (s, i) {
         var isPrimary = s.primary || (!hasPrimary && i === 0);
         box.appendChild(el('a', {
-          class: 'src-btn' + (isPrimary ? ' is-primary' : ''),
+          class: 'src-btn' + (isPrimary ? ' is-primary' : '') + (s.color && s.color !== 'blue' ? ' c-' + s.color : ''),
           href: s.url, target: '_blank', rel: 'noopener noreferrer'
         }, [
           el('span', {}, [

@@ -25,6 +25,7 @@
     if (typeof u !== 'string') return '';
     u = u.trim();
     if (/^https?:\/\//i.test(u)) return u;
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(u)) return u;
     if (/^[\w./-]+\.(png|jpe?g|webp|svg|gif)$/i.test(u) && u.indexOf('..') === -1) return u;
     return '';
   }
@@ -157,6 +158,17 @@
     }
   }
 
+  function renderHomeGrid() {
+    var grid = document.getElementById('home-grid');
+    var wrap = document.getElementById('home-apps');
+    if (!grid) return;
+    var list = publishedApps().sort(byDate);
+    grid.innerHTML = '';
+    if (!list.length) { if (wrap) wrap.classList.add('hidden'); return; }
+    if (wrap) wrap.classList.remove('hidden');
+    list.forEach(function (a) { grid.appendChild(card(a)); });
+  }
+
   function renderStats() {
     var a = document.getElementById('stat-apps');
     var c = document.getElementById('stat-cats');
@@ -188,6 +200,7 @@
     }
     renderChips();
     renderGrid();
+    renderHomeGrid();
   }
 
   /* ---------- category page ---------- */
@@ -276,23 +289,33 @@
 
     host.appendChild(el('section', { class: 'app-head' }, [
       el('div', { class: 'app-head-ico' }, [iconNode(app, 'app-icon-lg')]),
+      el('h1', { class: 'app-h1', text: app.name }),
       el('div', { class: 'app-meta' }, [
         app.category ? el('span', { class: 'pill brand', text: categoryName(app.category) }) : null,
-        app.updated ? el('span', { class: 'pill' }, [el('span', { text: 'آخر تحديث: ' }), el('bdi', { text: app.updated })]) : null,
         el('span', { class: 'pill', text: app.developer || 'BLACK SHARK' })
-      ]),
-      el('h1', { class: 'app-h1', text: app.name }),
-      el('div', { class: 'app-stats' }, [
-        el('div', {}, [
-          el('b', { text: app.version ? 'v' + app.version : '—' }),
-          el('span', { text: 'الإصدار' })
-        ]),
-        el('div', {}, [
-          el('b', { text: app.size || '—' }),
-          el('span', { text: 'الحجم' })
-        ])
       ])
     ]));
+
+    if (app.description) {
+      host.appendChild(el('section', { class: 'panel' }, [
+        el('h2', { text: 'الوصف' }),
+        el('p', { class: 'desc', text: app.description })
+      ]));
+    }
+
+    var shots = (app.screenshots || []).map(safeUrl).filter(Boolean);
+    if (shots.length) {
+      var sg = el('div', { class: 'shots' });
+      shots.forEach(function (u) {
+        sg.appendChild(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, [
+          el('img', { src: u, alt: 'لقطة من ' + app.name, loading: 'lazy' })
+        ]));
+      });
+      host.appendChild(el('section', { class: 'panel' }, [
+        el('h2', { text: 'صور التطبيق' }),
+        sg
+      ]));
+    }
 
     var list = sortedSources(app);
     var hasPrimary = list.some(function (s) { return s.primary; });
@@ -318,50 +341,9 @@
       ]));
     }
     host.appendChild(el('section', { class: 'panel' }, [
-      el('p', { class: 'eyebrow', text: 'التحميل' }),
       el('h2', { text: 'روابط التحميل' }),
       box
     ]));
-
-    if (app.description) {
-      host.appendChild(el('section', { class: 'panel' }, [
-        el('h2', { text: 'الوصف' }),
-        el('p', { class: 'desc', text: app.description })
-      ]));
-    }
-
-    var shots = (app.screenshots || []).map(safeUrl).filter(Boolean);
-    if (shots.length) {
-      var sg = el('div', { class: 'shots' });
-      shots.forEach(function (u) {
-        sg.appendChild(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, [
-          el('img', { src: u, alt: 'لقطة من ' + app.name, loading: 'lazy' })
-        ]));
-      });
-      host.appendChild(el('section', { class: 'panel' }, [
-        el('h2', { text: 'صور التطبيق' }),
-        sg
-      ]));
-    }
-
-    host.appendChild(el('section', { class: 'panel' }, [
-      el('h2', { text: 'معلومات' }),
-      el('div', { class: 'kv' }, [
-        el('div', {}, [el('span', { text: 'الإصدار' }), el('b', { text: app.version || '—' })]),
-        el('div', {}, [el('span', { text: 'الحجم' }), el('b', { text: app.size || '—' })]),
-        el('div', {}, [el('span', { text: 'آخر تحديث' }), el('b', {}, [el('bdi', { text: app.updated || '—' })])]),
-        el('div', {}, [el('span', { text: 'المطور' }), el('b', { text: app.developer || 'BLACK SHARK' })]),
-        el('div', {}, [el('span', { text: 'التصنيف' }), el('b', { text: categoryName(app.category) || '—' })])
-      ])
-    ]));
-
-    var src = safeUrl(app.source_url);
-    if (src) {
-      host.appendChild(el('section', { class: 'panel' }, [
-        el('h2', { text: 'المصدر الأصلي' }),
-        el('p', {}, [el('a', { href: src, target: '_blank', rel: 'noopener noreferrer', text: src })])
-      ]));
-    }
   }
 
   function boot() {

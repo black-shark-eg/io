@@ -267,7 +267,7 @@
         icoWrap,
         el('div', { class: 'row-info' }, [
           el('h3', { text: app.name }),
-          el('span', { class: 'row-dev', text: app.developer || 'BLACK SHARK' }),
+          app.developer ? el('span', { class: 'row-dev', text: app.developer }) : null,
           el('p', { class: 'row-desc', text: app.description || '' })
         ])
       ]),
@@ -344,7 +344,7 @@
       el('h1', { class: 'app-h1', text: app.name }),
       el('div', { class: 'app-meta' }, [
         app.category ? el('span', { class: 'pill brand', text: categoryName(app.category) }) : null,
-        el('span', { class: 'pill', text: app.developer || 'BLACK SHARK' })
+        app.developer ? el('span', { class: 'pill', text: app.developer }) : null
       ])
     ]));
 

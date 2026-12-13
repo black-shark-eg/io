@@ -140,7 +140,7 @@ main{padding:16px 0 40px}
 .cover-fallback{
   width:100%;height:100%;display:grid;place-items:center;
   background:linear-gradient(135deg,#e8f3ff,#e6f2ff);
-  color:#8a7bff;font-weight:800;font-size:2rem;letter-spacing:1px;
+  color:#0284d8;font-weight:800;font-size:2rem;letter-spacing:1px;
 }
 .card-title{
   font-size:.93rem;font-weight:700;line-height:1.35;color:var(--ink);
@@ -346,7 +346,7 @@ main{padding:16px 0 40px}
   background:#fff;box-shadow:0 8px 20px rgba(3,162,247,.07);padding:11px 12px;
   transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.cat-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#f2d9d9}
+.cat-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#bfe3fd}
 .cat-tile .mark{
   flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
   background:linear-gradient(135deg,#e8f3ff,#e6f2ff);color:#0284d8;font-weight:800;font-size:1rem;

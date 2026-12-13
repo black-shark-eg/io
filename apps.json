@@ -70,7 +70,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-13"
     },
     {
       "id": "quickedit",
@@ -87,7 +88,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-12"
     },
     {
       "id": "file-manager",
@@ -104,7 +106,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-11"
     },
     {
       "id": "pydroid-3",
@@ -121,7 +124,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-10"
     },
     {
       "id": "cxxdroid",
@@ -138,7 +142,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-09"
     },
     {
       "id": "termius",
@@ -155,7 +160,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-08"
     },
     {
       "id": "andronix",
@@ -172,7 +178,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-07"
     },
     {
       "id": "replit",
@@ -189,7 +196,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-06"
     },
     {
       "id": "kali-ar",
@@ -206,7 +214,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-05"
     },
     {
       "id": "html-to-apk",
@@ -223,7 +232,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-04"
     },
     {
       "id": "v7x-academy",
@@ -240,7 +250,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-03"
     },
     {
       "id": "bots-business",
@@ -257,7 +268,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-02"
     },
     {
       "id": "tor-browser",
@@ -274,7 +286,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-12-01"
     },
     {
       "id": "orbot",
@@ -291,7 +304,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-30"
     },
     {
       "id": "anyclaw",
@@ -308,7 +322,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-29"
     },
     {
       "id": "pinterest",
@@ -325,7 +340,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-28"
     },
     {
       "id": "warp-1111",
@@ -342,7 +358,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-27"
     },
     {
       "id": "brave",
@@ -359,7 +376,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-26"
     },
     {
       "id": "nordvpn",
@@ -376,7 +394,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-25"
     },
     {
       "id": "openvpn-connect",
@@ -393,7 +412,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-24"
     },
     {
       "id": "duckduckgo",
@@ -410,7 +430,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-23"
     },
     {
       "id": "firefox",
@@ -427,7 +448,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-22"
     },
     {
       "id": "spck-editor",
@@ -444,7 +466,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-21"
     },
     {
       "id": "trebedit",
@@ -461,7 +484,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-20"
     },
     {
       "id": "acode",
@@ -478,7 +502,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-19"
     },
     {
       "id": "mullvad",
@@ -495,7 +520,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-18"
     },
     {
       "id": "drofus",
@@ -512,7 +538,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-17"
     },
     {
       "id": "anti-spy",
@@ -529,7 +556,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-16"
     },
     {
       "id": "firewall-ai",
@@ -546,7 +574,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-15"
     },
     {
       "id": "dns-changer",
@@ -563,7 +592,8 @@
           "primary": true,
           "order": 1
         }
-      ]
+      ],
+      "addedAt": "2026-11-14"
     }
   ]
-}
+    }

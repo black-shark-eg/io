@@ -117,12 +117,26 @@
       .sort(function (a, b) { return a.order - b.order; });
   }
 
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\s\-_.,\u060C\u061B;:!?()\[\]{}'"\u00AB\u00BB/\\|+*&^%$#@~`=<>\u2013\u2014\u2022]+/g, '');
+  }
+
   function matches(app) {
     if (state.cat !== 'all' && app.category !== state.cat) return false;
     if (!state.q) return true;
     var hay = [app.name, app.developer, app.description, categoryName(app.category)]
       .filter(Boolean).join(' ').toLowerCase();
-    return hay.indexOf(state.q.toLowerCase()) !== -1;
+    var q = state.q.toLowerCase().trim();
+    if (!q) return true;
+    if (hay.indexOf(q) !== -1) return true;
+    var nhay = norm(hay);
+    var nq = norm(q);
+    if (nq && nhay.indexOf(nq) !== -1) return true;
+    var tokens = q.split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
+    if (!tokens.length) return false;
+    return tokens.every(function (t) { return nhay.indexOf(t) !== -1; });
   }
 
   function detailHref(app) {

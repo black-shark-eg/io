@@ -240,6 +240,9 @@ main{padding:16px 0 40px}
 .src-btn .src-name{color:var(--muted);font-weight:600;font-size:13px}
 .src-btn.is-primary{background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(3,162,247,.22)}
 .src-btn.is-primary .src-name{color:rgba(255,255,255,.85)}
+.src-btn.c-blue{background:#fff;border-color:#cfe0f7;color:#0b5cab}
+.src-btn.c-blue .src-name{color:#5b7fa8}
+.src-btn.is-primary.c-blue{background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(3,162,247,.22)}
 .src-btn.c-green{background:#fff;border-color:#cfe9d9;color:#0b7a4b}
 .src-btn.c-green .src-name{color:#4a8a6d}
 .src-btn.c-red{background:#fff;border-color:#f3d3d3;color:#b3261e}

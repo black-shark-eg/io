@@ -4,7 +4,8 @@
 
   var DATA_URL = 'apps.json';
   var DATA = null;
-  var state = { q: '', cat: 'all' };
+  var state = { q: '', cat: 'all', sort: 'new' };
+  try { if (localStorage.getItem('bs-sort') === 'old') state.sort = 'old'; } catch (e) {}
 
   var ICONS = {
     android: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M6.2 10h11.6v6.6a2 2 0 0 1-2 2H8.2a2 2 0 0 1-2-2V10Z"/><circle cx="9.3" cy="7.4" r="1"/><circle cx="14.7" cy="7.4" r="1"/></svg>',
@@ -72,6 +73,39 @@
 
   function byDate(a, b) {
     return String(b.updated || '').localeCompare(String(a.updated || ''));
+  }
+
+  function byAdded(a, b) {
+    var x = String(a.addedAt || ''), y = String(b.addedAt || '');
+    if (!x && !y) return byDate(a, b);
+    return x.localeCompare(y);
+  }
+
+  function applySort(list) {
+    return list.slice().sort(function (a, b) {
+      return state.sort === 'old' ? byAdded(a, b) : byAdded(b, a);
+    });
+  }
+
+  function sortLabel() {
+    return state.sort === 'old' ? 'الأقدم أولاً' : 'الأحدث أولاً';
+  }
+
+  function syncSortButton() {
+    var b = document.getElementById('sort-toggle');
+    if (!b) return;
+    var t = b.querySelector('.sort-text');
+    if (t) t.textContent = sortLabel();
+    b.setAttribute('aria-label', 'الترتيب الحالي: ' + sortLabel() + ' — اضغط للتبديل');
+    b.classList.toggle('is-old', state.sort === 'old');
+  }
+
+  function toggleSort() {
+    state.sort = state.sort === 'old' ? 'new' : 'old';
+    try { localStorage.setItem('bs-sort', state.sort); } catch (e) {}
+    syncSortButton();
+    renderGrid();
+    renderHomeGrid();
   }
 
   function sortedSources(app) {
@@ -143,7 +177,7 @@
     var grid = document.getElementById('apps');
     var empty = document.getElementById('empty');
     if (!grid) return;
-    var list = publishedApps().filter(matches).sort(byDate);
+    var list = applySort(publishedApps().filter(matches));
     grid.innerHTML = '';
     list.forEach(function (a) { grid.appendChild(card(a)); });
     if (empty) {
@@ -162,7 +196,7 @@
     var grid = document.getElementById('home-grid');
     var wrap = document.getElementById('home-apps');
     if (!grid) return;
-    var list = publishedApps().sort(byDate);
+    var list = applySort(publishedApps());
     grid.innerHTML = '';
     if (!list.length) { if (wrap) wrap.classList.add('hidden'); return; }
     if (wrap) wrap.classList.remove('hidden');
@@ -199,6 +233,9 @@
       });
     }
     renderChips();
+    syncSortButton();
+    var sbtn = document.getElementById('sort-toggle');
+    if (sbtn) sbtn.addEventListener('click', toggleSort);
     renderGrid();
     renderHomeGrid();
   }

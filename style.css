@@ -393,3 +393,14 @@ main{padding:16px 0 40px}
 /* nav sits at the far left, logo at the right */
 .nav{justify-content:flex-end}
 .head-in{justify-content:space-between}
+
+/* search: magnifier inside the field is the submit control */
+.searchbar--slim{padding:0}
+.searchbar--slim input{padding-inline-start:46px;padding-inline-end:14px}
+.searchbar--slim .search-btn{
+  position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:10px;
+  background:transparent;color:var(--muted);cursor:pointer;box-shadow:none;padding:0;
+}
+.searchbar--slim .search-btn:hover{color:var(--accent);background:var(--accent-soft)}
+.searchbar--slim .search-btn .search-ico{position:static;color:inherit}

@@ -233,9 +233,6 @@
       });
     }
     renderChips();
-    syncSortButton();
-    var sbtn = document.getElementById('sort-toggle');
-    if (sbtn) sbtn.addEventListener('click', toggleSort);
     renderGrid();
     renderHomeGrid();
   }
@@ -293,7 +290,7 @@
       });
     }
 
-    var apps = publishedApps().filter(matches).sort(byDate);
+    var apps = applySort(publishedApps().filter(matches));
     list.innerHTML = '';
     apps.forEach(function (a, i) { list.appendChild(catRow(a, i)); });
     var empty = document.getElementById('empty');
@@ -393,6 +390,9 @@
         DATA = data && typeof data === 'object' ? data : {};
         DATA.apps = Array.isArray(DATA.apps) ? DATA.apps : [];
         DATA.categories = Array.isArray(DATA.categories) ? DATA.categories : [];
+        syncSortButton();
+        var sbtn = document.getElementById('sort-toggle');
+        if (sbtn) sbtn.addEventListener('click', toggleSort);
         if (document.getElementById('app-detail')) { renderDetail(); return; }
         if (document.getElementById('cat-list')) { bootCategory(); return; }
         bootHome();

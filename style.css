@@ -54,7 +54,7 @@ button{font-family:inherit}
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-.head-in{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0}
+.head-in{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 14px}
 .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .brand-logo{width:38px;height:38px;border-radius:12px;box-shadow:0 6px 16px rgba(3,162,247,.25)}
 .brand-name{font-weight:800;font-size:1.05rem;letter-spacing:.4px;color:var(--ink)}

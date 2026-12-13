@@ -2,7 +2,11 @@
 (function () {
   'use strict';
 
-  var DATA_URL = 'apps.json';
+  var DATA_URLS = [
+    'https://black-shark-eg.github.io/Shark-CPanel/apps.json',
+    'https://raw.githubusercontent.com/black-shark-eg/Shark-CPanel/main/apps.json',
+    'apps.json'
+  ];
   var DATA = null;
   var state = { q: '', cat: 'all', sort: 'new' };
   try { if (localStorage.getItem('bs-sort') === 'old') state.sort = 'old'; } catch (e) {}
@@ -398,8 +402,17 @@
     var y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();
 
-    fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    function fetchData(i) {
+      if (i >= DATA_URLS.length) return Promise.reject(new Error('no data source'));
+      return fetch(DATA_URLS[i] + '?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.apps) || !data.apps.length) throw new Error('empty');
+          return data;
+        })
+        .catch(function () { return fetchData(i + 1); });
+    }
+    fetchData(0)
       .then(function (data) {
         DATA = data && typeof data === 'object' ? data : {};
         DATA.apps = Array.isArray(DATA.apps) ? DATA.apps : [];

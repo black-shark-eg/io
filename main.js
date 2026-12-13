@@ -7,6 +7,9 @@
     'https://raw.githubusercontent.com/black-shark-eg/Shark-CPanel/main/apps.json',
     'apps.json'
   ];
+  var ICON_URLS = DATA_URLS.map(function (u) { return u.replace('apps.json', 'icons.json'); });
+  var ICON_MAP = {};
+  var ICON_LOADED = false;
   var DATA = null;
   var state = { q: '', cat: 'all', sort: 'new' };
   try { if (localStorage.getItem('bs-sort') === 'old') state.sort = 'old'; } catch (e) {}
@@ -54,14 +57,18 @@
     return (app.name || '?').trim().charAt(0).toUpperCase();
   }
 
+  function iconSrc(app) {
+    return safeUrl(app.icon) || (app && ICON_MAP[app.id]) || '';
+  }
+
   function iconNode(app, cls) {
-    var url = safeUrl(app.icon);
+    var url = iconSrc(app);
     if (url) return el('img', { class: cls, src: url, alt: '', loading: 'lazy' });
     return el('div', { class: cls + ' cover-fallback', 'aria-hidden': 'true', text: initial(app) });
   }
 
   function coverNode(app) {
-    var url = safeUrl(app.cover) || safeUrl(app.icon);
+    var url = safeUrl(app.cover) || iconSrc(app);
     if (url) return el('img', { src: url, alt: '', loading: 'lazy' });
     return el('div', { class: 'cover-fallback', 'aria-hidden': 'true', text: initial(app) });
   }
@@ -425,9 +432,35 @@
         syncSortButton();
         var sbtn = document.getElementById('sort-toggle');
         if (sbtn && !sbtn.getAttribute('data-bound')) { sbtn.setAttribute('data-bound', '1'); sbtn.addEventListener('click', toggleSort); }
+        if (document.getElementById('app-detail')) { renderDetail(); }
+        else if (document.getElementById('cat-list')) { bootCategory(); }
+        else { bootHome(); }
+        loadIcons();
+    }
+    function repaint() {
         if (document.getElementById('app-detail')) { renderDetail(); return; }
-        if (document.getElementById('cat-list')) { bootCategory(); return; }
-        bootHome();
+        if (document.getElementById('cat-list')) { renderGrid(); renderHomeGrid(); return; }
+        renderGrid(); renderHomeGrid();
+    }
+    function loadIcons() {
+        if (ICON_LOADED) return;
+        ICON_LOADED = true;
+        try {
+            var c = localStorage.getItem('bs-icons-v1');
+            if (c) { var m0 = JSON.parse(c); if (m0 && typeof m0 === 'object') { ICON_MAP = m0; repaint(); } }
+        } catch (e) {}
+        (function tryFetch(i) {
+            if (i >= ICON_URLS.length) return;
+            fetch(ICON_URLS[i] + '?v=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(function (m) {
+                    if (!m || typeof m !== 'object') throw new Error('bad');
+                    ICON_MAP = m;
+                    try { localStorage.setItem('bs-icons-v1', JSON.stringify(m)); } catch (e) {}
+                    repaint();
+                })
+                .catch(function () { tryFetch(i + 1); });
+        })(0);
     }
     try {
       var cached = localStorage.getItem('bs-data-v1');
